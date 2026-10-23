@@ -6,7 +6,12 @@
 
 **文件永不上传服务器的免费 PDF 工具箱：合并、拆分、压缩、水印、页码、图片互转、提取文字……全部在你的浏览器本地完成。**
 
-🌐 **Live demo / 在线使用**: https://cchichi.github.io/privatepdf （部署后自动生成）
+🌐 **Live demo / 在线使用**: https://cchichi.github.io/privatepdf/ （自部署：推代码即发版）
+
+![PrivatePDF screenshot](docs/screenshot-home.png)
+
+<p align="center"><img src="docs/screenshot-organize.png" width="560" alt="organize pages — visual thumbnail editor"></p>
+<p align="center"><i>整理页面：缩略图拖拽排序 / 旋转 / 删除，全程本地处理</i></p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
@@ -79,7 +84,7 @@ python -m http.server 8080
 
 ### Contributing
 
-Issues and PRs are welcome! Good first issues: new tools (encrypt/decrypt with WASM, OCR with tesseract.js, e-signature), UI polish, translations. See the roadmap in [PROMOTION.md](PROMOTION.md).
+Issues and PRs are welcome! Check the [good first issues](https://github.com/cchichi/privatepdf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [CONTRIBUTING.md](CONTRIBUTING.md). Roadmap: client-side encryption (WASM), local OCR (tesseract.js), e-signatures, more languages. Growth playbook: [PROMOTION.md](PROMOTION.md).
 
 ---
 
@@ -128,7 +133,7 @@ python -m http.server 8080
 
 ### 贡献
 
-欢迎 Issue 和 PR！路线图：PDF 加密/解密（qpdf-wasm）、本地 OCR（tesseract.js）、电子签名、Excel/Word 转 PDF、更多语言。推广与变现思路见 [PROMOTION.md](PROMOTION.md)。
+欢迎 Issue 和 PR！入门任务见 [good first issue 列表](https://github.com/cchichi/privatepdf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)，贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。路线图：PDF 加密/解密（qpdf-wasm）、本地 OCR（tesseract.js）、电子签名、Excel/Word 转 PDF、更多语言。推广与变现思路见 [PROMOTION.md](PROMOTION.md)。
 
 ## License / 许可证
 

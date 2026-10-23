@@ -1,83 +1,228 @@
 # 🚀 推广手册 · Promotion Playbook
 
-> 私密PDF工具箱的开源推广全流程。目标：用最小成本把第一个 1000 个真实用户引进来，并建立长期流量渠道。
-> **发布前先把本文里的 `https://cchichi.github.io/privatepdf` 全部替换成你的真实上线地址**（全局替换即可）。
+> 目标：不只是"把链接发出去"，而是**用最小的动作换最多的 Star、Fork 和真实用户**。
+> 站点：https://cchichi.github.io/privatepdf/ ｜ 仓库：https://github.com/cchichi/privatepdf
 
 ---
 
-## 0. 发布前检查清单
+## 一、去哪发布？—— 优先级决策表（先看这里）
 
-- [ ] 站点已部署且 HTTPS 可访问（GitHub Pages / Cloudflare Pages）
-- [ ] 用手机打开一次：排版正常、每个工具实测一遍
-- [ ] GitHub 仓库 README 里的 demo 链接指向线上地址
-- [ ] 打开 `assets/js/config.js`，填入统计脚本（推荐 [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics)，免费、免 Cookie 提示）
-- [ ] 所有推广链接加上 `?utm_source=渠道名`，便于后续判断哪个渠道有效
-- [ ] 准备一张产品截图 / 30 秒 GIF（工具处理文件的录屏，推荐 [ScreenToGif](https://screentogif.com/)）
-- [ ] （可选）申请一个独立域名，如 `privatepdf.app`，比 *.github.io 更可信、更好记
+不同渠道的差异不在"流量大小"，而在**受众和 Star 转化率**。这个项目的天然受众是：在意隐私的打工人（使用者）+ 喜欢纯前端架构的开发者（Star/Fork 的人）。据此排序：
 
----
+### 🥇 第一梯队：先发这里（开发者盘，Star 转化最高）
 
-## 1. 发布节奏（建议按顺序，一周内打完）
-
-| 天 | 动作 | 目的 |
+| 渠道 | 为什么排第一 | 动作 |
 |---|---|---|
-| D1 | GitHub 仓库完善 + 知乎回答 1-2 个 + V2EX | 中文第一批种子用户 |
-| D2 | 小红书首发 + 即刻/朋友圈 | 中文传播 + 观察反馈 |
-| D3 | Show HN（工作日上午 8-10 点美东） | 英文技术圈首发 |
-| D4 | Reddit（r/SideProject、r/pdf）+ Twitter/X | 英文扩散 |
-| D5 | Product Hunt（周二-周四 0:01 PT 提交） | 英文峰值曝光 |
-| D6-D7 | 掘金/CSDN 技术长文（build in public 角度） | SEO 长期流量 |
-| 长期 | 每周 1 篇 SEO 文章 + 1 个知乎回答 | 滚雪球 |
+| **V2EX 分享创造节点** | 中文开发者密度最高；工具类帖平均 50-150 Star，前排帖 300+；你的项目"纯前端+零构建+可自部署"完全对味 | 按第 3 节文案发，发完守评论 2 小时 |
+| **阮一峰科技爱好者周刊** | **单次收益最大的免费渠道**：被收录后稳定带来数百 Star，且持续数月。投稿方式：去 [ruanyf/weekly](https://github.com/ruanyf/weekly/issues) 提一个 issue，一句话介绍 + 链接，每周四前投 | 一分钟的事，D1 就投 |
+| **HelloGitHub 月刊** | 同上，中文开源收录站：[hellogithub.com](https://hellogithub.com) 提交入口，项目上手门槛低（零构建）是加分项 | D1 提交 |
+| **掘金** | 长文能上热榜，"踩坑实录"类技术文最适合这个项目；文章内嵌仓库链接，Star 细水长流 | 按第 3 节大纲写一篇 |
 
-> ⚠️ 礼仪：Show HN 只发一次；Reddit 发帖前先读版规（很多版禁止纯广告，用"我做了个东西求反馈"的口吻）；小红书别放外链，引导搜索仓库名。
+### 🥈 第二梯队：冲上限（英文盘，天花板最高但方差大）
+
+| 渠道 | 说明 |
+|---|---|
+| **Show HN** | 一旦上首屏 = 单日 200-800 Star + 数万访客。**时间点：工作日早 8-10 点美东**（= 北京时间 21:00-23:00），标题严格按第 3 节，只发一次，发完 3 小时守评论。没上首屏也没损失 |
+| **Product Hunt** | 需要 2-3 个朋友互投起步；素材要提前做好（GIF + 首评）。适合第二周再发，别和 HN 同周 |
+| **Reddit** | r/SideProject 求反馈 + r/pdf 场景化发帖（版规严，先读 rules） |
+| **Twitter/X** | thread 适合被转发收藏，发完 @ 一些做 privacy/self-hosted 内容的博主 |
+
+### 🥉 第三梯队：拿用户量（终端用户盘，Star 少但使用量真）
+
+| 渠道 | 说明 |
+|---|---|
+| **小红书** | 打工人浓度最高的平台，"隐私拉满的免费工具"是好选题；**别放外链**，引导"GitHub 搜 privatepdf" |
+| **知乎** | 不发帖，去回答高流量问题（有哪些好用的PDF工具 / PDF怎么免费压缩），长尾流量极好 |
+| **即刻/朋友圈** | 一句话版本 + 截图 |
+
+### 🎯 别人很少告诉你、但杠杆最高的三个动作
+
+1. **Awesome List PR**：给 [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) 和 [awesome-privacy](https://github.com/Lissy93/awesome-privacy) 提 PR 收录你的项目。被合并后，**每个月都有稳定 Star 进账**，这是开源项目长尾 Star 的第一来源。PR 文案很短（一行名称+链接+描述），照着列表格式写即可。
+2. **AlternativeTo 收录**：去 [alternativeto.net](https://alternativeto.net) 把项目登记为 **Smallpdf / iLovePDF 的替代品**。那里的人就是搜"XX 工具要收费/要上传，有没有替代"来的，意图极准。
+3. **GitHub Trending**：不是渠道，是结果——它只认"短期 Star 增速"。所以正确打法是：**把第一梯队的动作压缩在同 2-3 天内打完**（V2EX + 周刊投稿 + 掘金同期），冲一波增速，有机会上 Trending（Trending 会再带来一波）。分散发布 = 永远达不到临界速度。
 
 ---
 
-## 2. Show HN（Hacker News）
+## 二、涨 Star 和 Fork：仓库侧转化（发帖前先做完）
 
-**标题（一字不改可用）：**
+> 发帖带来的是"访客"，访客进仓库 5 秒内决定是否 Star。以下是转化率的关键，✅ = 已完成。
 
+- [x] **README 首屏有真机截图**（没有截图的项目 Star 转化率显著更低）
+- [x] About 一句话描述 + 10 个 topic（pdf/privacy/client-side/pwa/offline…）
+- [x] MIT LICENSE、双语 README、对比表格（给访客一个"凭什么 Star"的 3 秒理由）
+- [x] CONTRIBUTING.md：把"新增一个工具 ≈ 一个 JS 文件 + 跑一次生成器"写清楚，**让 Fork 显得有用且简单**
+- [x] good first issue：见 [issues 列表](https://github.com/cchichi/privatepdf/issues)，Fork 的人需要明确的下手点
+- [ ] **Social Preview 图**（只能网页操作，1 分钟）：仓库 → Settings → General → Social preview → 上传 `docs/screenshot-home.png`。这是分享到社交平台时的卡片图，必做
+- [ ] 发帖后置顶一条自己的评论/置顶 issue："下一个功能你们选"（投票式互动同时贡献内容+互动率）
+
+**文案里的 Star/Fork CTA 怎么写不讨嫌**（直接抄）：
+
+> ❌ 别写：求 Star！（空洞、掉价）
+> ✅ 要写：**"如果觉得有用，点个 Star 能让更多在意隐私的人看到它"**（给 Star 一个利他理由）
+> ✅ 要写：**"加一个新工具大约 30 分钟：一个 JS 文件 + 跑一次生成器，欢迎 Fork 后提 PR，issue 区有标注 good first issue 的入门任务"**（给 Fork 一条具体路径）
+> ✅ 要写：**"Star 破 500 我就做本地 OCR"**（数字目标 + 承诺，转化率最高的写法）
+
+---
+
+## 三、旗舰文案（升级版，复制即发）
+
+### 3.1 V2EX · 分享创造（D1）
+
+**标题：**
 ```
-Show HN: PrivatePDF – Free PDF tools that run entirely in your browser
+[开源] 私密PDF工具箱：10 个纯本地运行的 PDF 工具，文件永不上传
 ```
 
-**正文（发布时选 text post，或贴仓库链接配这段首评）：**
-
+**正文：**
 ```
-Hi HN! I built PrivatePDF because every "free online PDF tool" I used uploaded my
-files to somebody's server first — not great for contracts, invoices, or IDs.
+先说一个体验：用在线 PDF 工具处理合同的时候，把文件上传到对方服务器的那一刻，
+你其实只能选择"相信"他们的隐私政策——而有些政策里明晃晃写着文件会保留若干天。
 
-PrivatePDF is a collection of 10 PDF tools (merge, split, compress, watermark,
-images⇄PDF, page numbers, extract text…) that run 100% in the browser using
-pdf-lib and PDF.js. There is no backend at all: no upload endpoint, no database,
-nothing that can leak. You can verify it in DevTools — zero network requests
-while processing.
+所以我做了一个相反的东西：私密PDF工具箱，10 个工具全部在浏览器本地运行。
 
-- Works offline once installed (it's a PWA)
+它敢说"隐私安全"的原理不是加密传输、不是承诺删除，而是——
+根本没有后端。没有上传接口，没有数据库，想泄露都没有东西可泄。
+
+你可以亲自验证：打开 F12 → Network，随便处理一个文件，请求数为 0。
+
+工具列表：
+• 合并 / 拆分（每 N 页、自定义范围、提取选中页）
+• 页面整理（缩略图拖拽排序、旋转、删除）
+• 压缩（三档强度，扫描件效果最好）
+• 水印（平铺/角度/透明度，中文完美支持）
+• 页码（4 种位置 × 5 种格式）
+• 图片转 PDF（JPG/PNG/WebP/HEIC，iPhone 照片直接拖）
+• PDF 转图片（96/150/300 DPI，多页打包 ZIP）
+• 提取文字（复制 / 下载 TXT）
+
+技术上的几个点，给感兴趣的兄弟：
+- 纯静态、零构建：HTML/JS 直接部署任意静态托管，所有依赖本地化（无 CDN）
+- 写入用 pdf-lib，读取渲染用 PDF.js；标准字体文件也打包了
+- 中文水印/页码走 Canvas 光栅化兜底（pdf-lib 内置字体只有拉丁字符集）
+- PWA：Service Worker 全量缓存，装成桌面应用后断网可用
+- Service Worker 策略：HTML 网络优先（发版即生效），资源 stale-while-revalidate
+
+在线体验：https://cchichi.github.io/privatepdf/
+GitHub：https://github.com/cchichi/privatepdf （MIT，欢迎 Fork 自部署/内网部署）
+
+路线图：本地加密（qpdf-wasm）、本地 OCR（tesseract.js）、电子签名。
+**Star 破 500 我就开工 OCR。**
+新增一个工具大约 30 分钟：一个 JS 文件 + 跑一次生成器，issue 区有 good first
+issue 标注的入门任务，欢迎来玩。
+
+求反馈：你还会为哪些 PDF 功能付费 / 希望优先做哪个？
+```
+
+### 3.2 Show HN（D3，美东早 8-10 点 = 北京晚 21-23 点）
+
+**标题（只发一次，不改）：**
+```
+Show HN: PrivatePDF – 10 PDF tools with no upload endpoint at all
+```
+
+**正文（text post）：**
+```
+There is no server to trust, no database to breach, and no privacy policy to
+read — because PrivatePDF has no backend. It's 10 PDF tools (merge, split,
+organize, compress, watermark, page numbers, images⇄PDF, extract text…) that
+run entirely in your browser via pdf-lib and PDF.js.
+
+I built it because I never liked uploading contracts and invoices to "free"
+online tools. Here, you can verify the privacy claim yourself: open DevTools →
+Network, process a file, and watch zero requests happen.
+
+- Works offline once loaded (installable PWA)
 - No file size or usage limits — bounded only by your device's memory
-- CJK watermarks/page numbers work (Canvas rasterization fallback)
-- Bilingual UI (English / 简体中文)
-- No build step: plain HTML/CSS/JS, libraries vendored, MIT licensed
+- CJK watermarks/page numbers via Canvas rasterization fallback
+- Zero build step: plain HTML/CSS/JS, libraries vendored, MIT
 
-Demo: https://cchichi.github.io/privatepdf
+Demo: https://cchichi.github.io/privatepdf/
 Code: https://github.com/cchichi/privatepdf
 
-Roadmap ideas: client-side encryption (qpdf-wasm), OCR (tesseract.js),
-e-signatures. Happy to hear what tools you'd want next!
+Roadmap: client-side encryption (qpdf-wasm) and local OCR (tesseract.js).
+Happy to answer implementation questions — the page-organizer thumbnails and
+the SW caching strategy were the interesting parts.
 ```
 
-**技巧**：发布后 1 小时内守着评论区，认真回复每一条技术提问；标题里别写 "free online tool"（会被当 spam）。
+### 3.3 掘金长文（D6，标题三选一）
+
+1. 《我开源了一个"文件永不上传"的 PDF 工具箱，聊聊纯前端处理 PDF 的边界》
+2. 《不用后端做 10 个 PDF 工具：pdf-lib + PDF.js 踩坑全记录》
+3. 《把 pdf.js 渲染卡死的问题查了一下午，结果是窗口遮挡》←（悬念型，我们真踩过）
+
+**大纲：**
+1. 隐私即架构：为什么在线工具必然上传，而纯前端可以不传（附 F12 零请求截图）
+2. 选型与边界：pdf-lib（写）vs PDF.js（读/渲染），哪些需求纯前端做不了（加密、OCR）→ wasm 路线
+3. 踩坑实录（放代码，这部分最容易被收藏）：
+   - pdf-lib 标准字体只有 WinAnsi → 中文水印的 Canvas 光栅化 + embedPng 混合方案（贴 `tools/scripts/watermark.js` 核心代码）
+   - `const ASSET_BASE` 不挂 window 导致路径全错的低级坑
+   - pdf.js 双实例导致 getDocument 静默挂起
+   - **窗口遮挡时 rAF 冻结 → 渲染"卡死"**（排查过程本身就是好故事）
+   - SW 缓存策略：HTML 网络优先 vs 资源 SWR
+4. 工程化：无构建多页站怎么维护 → `tools/gen.mjs` 生成器思路
+5. 结尾：仓库链接 + Star 破 500 做 OCR 的承诺
+
+### 3.4 小红书（D2，hook 决定打开率）
+
+**标题**：`把合同传给陌生网站前，先看这篇｜隐私PDF工具`
+
+**正文：**
+```
+在网上处理过合同、标书、证件的姐妹注意了⚠️
+
+大部分在线PDF工具的原理是：把你的文件【上传到他们的服务器】，处理完再给你下载。
+有些隐私政策里还写着"文件将保留XX天"……
+
+所以我去找/做了个反着来的工具：私密PDF工具箱 🔒
+
+✅ 全部在浏览器本地处理，文件根本不上传
+　（打开F12能看到：处理时网络请求为0，谁都能验证）
+✅ 合并/拆分/压缩/水印/页码，10个功能全免费
+✅ 无需注册，无次数限制，断网都能用
+✅ iPhone的HEIC照片直接转PDF，亲测好用
+✅ 可以安装成电脑App（PWA）
+
+适合：经常处理合同标书的、报销要合并发票的、
+证件照转PDF的、任何不想隐私文件上云的人
+
+开源免费，GitHub 搜「privatepdf」就能找到
+浏览器打开就能用，先码住！⭐
+
+#PDF工具 #效率工具 #办公技巧 #开源项目 #职场干货
+```
+
+### 3.5 知乎回答（长期，去回答这些问题）
+
+搜索并回答：「有哪些好用的PDF工具」「PDF怎么免费压缩」「免费合并PDF」「有什么好用的办公网站」。模板：
+
+```
+推荐一个我自己在用的：私密PDF工具箱（开源免费，无广告）。
+
+它和主流在线工具（iLovePDF、Smallpdf）的本质区别只有一条：
+后者要把你的文件上传到他们的服务器，而它全程在你的浏览器本地处理，
+文件从头到尾不离开你的电脑。
+
+这不是"声称"，是可以验证的：F12 → Network 面板，处理任意文件，请求数为 0。
+对合同、发票、证件这类文件来说，这是完全不同的安全等级。
+
+功能：合并、拆分、页面整理（缩略图拖拽）、旋转、压缩、水印（中文平铺）、
+页码、图片转PDF（含 iPhone HEIC）、PDF转图片、提取文字。
+
+另外：完全免费无限制；可安装成桌面应用断网使用；MIT 开源，
+公司可以合法地内网部署。
+
+地址：https://cchichi.github.io/privatepdf/
+```
 
 ---
 
-## 3. Product Hunt
+## 四、其他渠道文案（保留备用）
+
+<details>
+<summary><b>Product Hunt（第二周发，展开看文案）</b></summary>
 
 **Name**: PrivatePDF — Free PDF tools that never upload your files
-
-**Tagline（≤60字符）**:
-```
-10 PDF tools. 0 uploads. Your files never leave your browser.
-```
+**Tagline**: `10 PDF tools. 0 uploads. Your files never leave your browser.`
 
 **Description**:
 ```
@@ -87,209 +232,63 @@ images⇄PDF and more. No uploads, no sign-up, no size limits, works offline as 
 installable PWA. Fully open source (MIT), no backend, no tracking.
 ```
 
-**First comment（Maker 评论，发布后立刻发）**:
+**Maker 首评**:
 ```
-Hey PH! 👋
-
-I got tired of "free" PDF tools that quietly upload your contracts and IDs to
-their servers. So I built PrivatePDF: 10 tools that never see your files leave
-your device.
+Hey PH! 👋 I got tired of "free" PDF tools that quietly upload your contracts
+and IDs to their servers. So I built PrivatePDF: 10 tools that never see your
+files leave your device.
 
 Three things I'm proud of:
 🔒 Verifiable privacy — open DevTools and watch zero requests happen
-📴 It's a real PWA — install it, unplug the internet, it still works
+📴 A real PWA — install it, unplug the internet, it still works
 🧩 Fully open source (MIT) — fork it, self-host it, audit it
 
-What I'd love feedback on: which tools are missing for your workflow? Encryption
-and local OCR are next on my list.
-
-Demo: https://cchichi.github.io/privatepdf
-GitHub: https://github.com/cchichi/privatepdf
+What's missing for your workflow? Encryption and local OCR are next.
+Demo: https://cchichi.github.io/privatepdf/ · GitHub: https://github.com/cchichi/privatepdf
 ```
+</details>
 
-**素材**：Galaxy/Shot 截图 1 张 + GIF 1 张（整理页面拖拽最出效果）。
+<details>
+<summary><b>Reddit r/SideProject（展开看文案）</b></summary>
 
----
+**标题**：`I built an open-source alternative to upload-based PDF tools — files never leave your browser`
 
-## 4. Reddit
-
-**r/SideProject（标题）：**
-```
-I built an open-source alternative to upload-based PDF tools — files never leave your browser
-```
-
-**正文：**
 ```
 Like most people I use PDF tools a few times a week, and I always felt uneasy
-uploading contracts/invoices to random sites (some of them even state in their
-privacy policy that files are stored for X days).
+uploading contracts/invoices to random sites (some even state in their privacy
+policy that files are stored for X days).
 
-So over the last week I built PrivatePDF — 10 PDF tools that run 100% in the
-browser (pdf-lib + PDF.js, no backend at all):
-
-merge, split, organize (visual page editor), rotate, compress, watermark
-(CJK support), page numbers, extract text, images⇄PDF (incl. iPhone HEIC)
+So I built PrivatePDF — 10 PDF tools that run 100% in the browser (pdf-lib +
+PDF.js, no backend at all): merge, split, a visual page organizer, rotate,
+compress, watermark (CJK support), page numbers, extract text, images⇄PDF
+(incl. iPhone HEIC).
 
 - No upload, no account, no size limits
 - Works offline once loaded (PWA, MIT licensed)
-- You can verify the no-upload claim in DevTools
+- Verifiable: open DevTools and watch zero requests
 
-Live: https://cchichi.github.io/privatepdf
+Live: https://cchichi.github.io/privatepdf/
 Source: https://github.com/cchichi/privatepdf
 
-Would love honest feedback — especially on what's missing vs. the tools you
-currently pay for.
+Honest feedback welcome — especially what's missing vs. the tools you pay for.
 ```
+</details>
 
-**r/pdf / r/DataHoarder 变体**：把第一段换成隐私/自托管角度："self-hostable, works offline"。
-
----
-
-## 5. V2EX（分享创造节点）
-
-**标题：**
-```
-[开源] 私密PDF工具箱：10 个纯本地运行的 PDF 工具，文件永不上传
-```
-
-**正文：**
-```
-起因很简单：每次用在线 PDF 工具处理合同、发票，把文件上传到对方服务器那一刻总是不踏实，
-更别说有些工具的隐私政策里明晃晃写着"文件将保留 XX 天"。
-
-于是花了一些时间做了「私密PDF工具箱」：10 个工具全部在浏览器本地运行，
-没有后端、没有数据库、没有上传接口——想泄露都没有东西可泄。
-
-工具列表：
-• 合并 / 拆分（每N页、自定义范围、提取选中页）
-• 页面整理（缩略图拖拽排序、旋转、删除）
-• 压缩（三档强度，适合扫描件）
-• 水印（平铺、角度、透明度，中文完美支持）
-• 页码（4 种位置 × 5 种格式）
-• 图片转 PDF（JPG/PNG/WebP/HEIC，iPhone 照片直接拖）
-• PDF 转图片（96/150/300 DPI，多页打包 ZIP）
-• 提取文字
-
-特点：
-1. 纯静态无构建，所有依赖本地化，F12 网络面板可以验证处理时零请求
-2. PWA，安装后断网也能用
-3. 中英双语，MIT 协议，欢迎 Fork 自部署（内网部署也行）
-
-在线体验：https://cchichi.github.io/privatepdf
-GitHub：https://github.com/cchichi/privatepdf
-
-后续路线：本地加密/解密（qpdf-wasm）、OCR（tesseract.js）、电子签名。
-求反馈，尤其是：你还会为哪些 PDF 功能付费？
-```
-
----
-
-## 6. 小红书（图文笔记）
-
-**标题（20字内，任选）：**
-- `发现一个神仙PDF工具，文件不上传！`
-- `打工人必备｜隐私拉满的免费PDF工具箱`
-- `谁还不知道这个PDF工具，免费无广告`
-
-**正文：**
-```
-姐妹们！处理合同/标书/证件最怕什么？
-文件被传到不知名服务器上 😨
-
-挖到一个宝藏开源工具：私密PDF工具箱 🔒
-
-✅ 合并、拆分、压缩、加水印、加页码，10个功能全免费
-✅ 最大的亮点：全部在浏览器本地处理，文件根本不会上传！
-　（断网都能用，F12 可以亲自验证）
-✅ 无需注册登录，没有次数限制
-✅ 手机电脑都能用，还能安装成桌面App
-✅ iPhone 的 HEIC 照片直接转PDF，亲测好用
-
-适合谁：
-📄 经常处理合同标书的
-🧾 报销发票要合并的
-🪪 证件照片转PDF的
-🤫 任何不想把隐私文件传网上的人
-
-开源地址：GitHub 搜「privatepdf」
-浏览器直接打开就能用，码住不谢！🎉
-
-#PDF工具 #效率工具 #办公技巧 #开源项目 #打工人必备 #免费工具
-```
-
-**配图建议**：9 张图 = 首页 1 张 + 各工具界面截图 4 张 + "F12 零请求"证据图 1 张 + 对比表格 1 张 + 使用场景 2 张。
-
----
-
-## 7. 知乎
-
-** strategy**：不要发"分享帖"，去回答高流量问题。搜索这些问题去回答：
-「有哪些好用的PDF工具？」「免费合并PDF的软件有哪些？」「有什么软件能保护隐私？」
-「PDF怎么免费压缩？」以及办公类问题下的"工具推荐"回答。
-
-**回答模板（开头给结论，中间给证据，结尾给链接）：**
-```
-推荐一个我一直在用的：私密PDF工具箱（开源，免费，无广告）。
-
-先说它和常见在线工具的本质区别：
-iLovePDF、Smallpdf 这类工具的工作方式是【把你的文件上传到他们的服务器】，
-处理完再给你下载。合同、发票、证件这类文件，等于在别人服务器上过了一遍。
-
-这个工具箱是完全相反的思路：10 个工具全部在你的浏览器里本地运行
-（pdf-lib + PDF.js 实现），文件从头到尾不离开你的电脑。
-
-你可以亲自验证：打开浏览器 F12 → Network 面板，随便处理一个文件，
-会发现网络请求数为 0。这也是它敢说"隐私安全"的原因——不是信任我，
-而是根本没有数据传输发生。
-
-功能覆盖日常 90% 需求：合并、拆分、页面整理、旋转、压缩、
-水印（支持中文平铺）、页码、图片转PDF（含iPhone HEIC）、PDF转图片、提取文字。
-
-另外几个加分项：
-- 完全免费，无次数限制，无文件大小限制
-- 可以安装成桌面应用（PWA），断网也能用
-- 开源 MIT 协议，公司可以合法地内网部署
-
-地址：https://cchichi.github.io/privatepdf （GitHub 搜 privatepdf 可以看源码）
-
-唯一的"缺点"：纯浏览器实现，超大的文件（几百MB）处理速度取决于
-你的电脑配置，不过一般文件都是秒级。
-```
-
----
-
-## 8. 即刻 / 朋友圈 / 微博（短文案）
-
-```
-开源了一个小东西：私密PDF工具箱。
-
-合并/拆分/压缩/水印等 10 个 PDF 工具，全部在浏览器本地运行，
-文件永不上传，断网也能用，MIT 开源。
-
-起因是每次把合同传给在线工具时都不太踏实——
-现在可以 F12 亲自验证：处理时网络请求数为 0。
-
-GitHub 搜「privatepdf」｜在线用：https://cchichi.github.io/privatepdf
-求个 Star ⭐ 也欢迎提需求
-```
-
----
-
-## 9. Twitter/X（英文 thread）
+<details>
+<summary><b>Twitter/X thread（展开）</b></summary>
 
 ```
 1/ I got tired of "free" PDF tools uploading my contracts to their servers.
 
 So I built PrivatePDF: 10 PDF tools that run 100% in your browser.
+No backend. No uploads. Open source, MIT. 🧵↓
 
-Files never leave your device. Open source, MIT. 🧵↓
-
-https://cchichi.github.io/privatepdf
+https://cchichi.github.io/privatepdf/
 
 2/ The trick: there IS no server. pdf-lib + PDF.js do everything locally.
 
-No upload endpoint = nothing to leak, no privacy policy to "trust",
-and you can verify it yourself in DevTools (zero requests).
+No upload endpoint = nothing to leak, no privacy policy to "trust".
+Verify it yourself: DevTools → Network → zero requests while processing.
 
 3/ What's inside:
 
@@ -300,85 +299,59 @@ and you can verify it yourself in DevTools (zero requests).
 ▪ Page numbers, extract text
 ▪ Images ⇄ PDF (incl. iPhone HEIC)
 
-4/ It's also a real PWA: install it once, unplug the internet, everything still works.
+4/ It's a real PWA: install once, unplug the internet, everything still works.
 
 No accounts. No limits. Bilingual (EN/中文).
 
-5/ Everything is MIT-licensed on GitHub — fork it, self-host it for your team,
-or audit it line by line.
+5/ MIT on GitHub — fork it, self-host it for your team, or audit it line by line.
 
 Repo: https://github.com/cchichi/privatepdf
-
-Feedback welcome — encryption & local OCR are next!
+Star 500 = I build local OCR next 🔥
 ```
+</details>
+
+<details>
+<summary><b>即刻 / 朋友圈短文案（展开）</b></summary>
+
+```
+开源了一个小东西：私密PDF工具箱。
+
+合并/拆分/压缩/水印等 10 个 PDF 工具，全部在浏览器本地运行，
+文件永不上传，断网也能用，MIT 开源。
+
+起因是每次把合同传给在线工具时都不太踏实——
+现在可以 F12 亲自验证：处理时网络请求数为 0。
+
+GitHub 搜「privatepdf」｜在线用：https://cchichi.github.io/privatepdf/
+求个 Star ⭐ Star 破 500 我做本地 OCR
+```
+</details>
 
 ---
 
-## 10. 掘金 / CSDN 技术长文（build in public，长期 SEO）
-
-**标题**：《我开源了一个纯前端 PDF 工具箱：不上传文件的 10 个工具是怎么实现的》
-
-**大纲（按此写 3000 字左右）**：
-1. 为什么"在线工具"必然要上传，而纯前端可以不传——隐私即架构
-2. 技术选型：pdf-lib（写）vs PDF.js（读渲染）各自的边界；哪些操作永远无法纯前端实现（加密、OCR），引出 wasm 路线
-3. 踩坑实录（真实素材，最容易火的部分）：
-   - pdf-lib 标准字体不支持中文 → Canvas 光栅化 + embedPng 的混合方案
-   - pdf.js 双实例导致 getDocument 挂起的问题
-   - Service Worker 缓存策略：HTML 网络优先 vs 资源 SWR 的取舍
-   - HEIC 在浏览器的解码方案（heic2any）
-4. 性能：主线程渲染为什么会被窗口遮挡节流，以及要不要上 OffscreenCanvas
-5. SEO 与变现：为什么每个工具一个独立 URL
-6. 项目地址 + Star 引导
-
----
-
-## 11. SEO 关键词矩阵（每篇文章吃一个词）
+## 五、SEO 关键词矩阵（长期流量）
 
 | 核心词 | 长尾变体 | 落地页 |
 |---|---|---|
 | 合并PDF | 多个pdf合并成一个 / pdf合并免费 | /merge/ |
 | 拆分PDF | pdf怎么拆分成多个 / 提取pdf某一页 | /split/ |
 | 压缩PDF | pdf压缩到1m以内 / pdf太大了怎么变小 | /compress/ |
-| 图片转PDF | 手机照片转pdf / heic转pdf / 苹果照片转pdf | /images-to-pdf/ |
+| 图片转PDF | 手机照片转pdf / heic转pdf | /images-to-pdf/ |
 | PDF转图片 | pdf转jpg / pdf转png高清 | /pdf-to-images/ |
-| PDF水印 | pdf加水印怎么弄 / pdf添加水印免费 | /watermark/ |
+| PDF水印 | pdf加水印怎么弄 | /watermark/ |
 | PDF页码 | pdf怎么添加页码 | /page-numbers/ |
-| 提取文字 | pdf转word免费(文字部分) / pdf文字复制 | /extract-text/ |
+| 提取文字 | pdf文字复制 / pdf转txt | /extract-text/ |
 
-写作模板：痛点场景开头（50字）→ 现有方案的隐私/收费/限制问题 → 免费在线方案（链接到工具页）→ 步骤截图 → FAQ 3条 → 内链 2-3 个其他工具。
-
----
-
-## 12. 变现路线（原 README 手册，供参考执行）
-
-### 1）广告（最快见效）
-- 流量起来后申请 [Google AdSense](https://adsense.google.com)（需要原创内容、已部署域名，审核 1-2 周）
-- 通过后打开 `assets/js/config.js`：
-  ```js
-  adsEnabled: true,
-  adsenseClient: "ca-pub-你的ID",
-  ```
-  全站预留广告位（首页 + 每个工具页中部）自动生效
-- 参考收益：美区工具流量 RPM $3-8，中文 ¥3-10
-
-### 2）统计
-- Cloudflare Web Analytics（免费）或 Plausible，填 `analyticsScriptUrl` 即可，无需 Cookie 弹窗
-
-### 3）进阶变现（有流量后再做）
-- **Freemium**：批量处理（一次 50 个文件）、批量水印模板 → Stripe / Lemon Squeezy / 国内用面包多，一次性解锁 ¥29-69
-- **私有化部署版**：律所、财务、 HR 对文件隐私极敏感，内网版报价 ¥2000+/年
-- **卖站**：工具站是 Flippa 等平台的硬通货，通常按月利润 ×30-40 倍成交
-
-### 4）判断渠道有效性
-每个渠道链接带 UTM（`?utm_source=xiaohongshu` 等），配合统计分析 30 天，把时间投给 ROI 最高的两个渠道。
+写作模板：痛点场景（50字）→ 现有方案的问题（隐私/收费/限制）→ 免费方案（内链工具页）→ 步骤截图 → FAQ 3 条 → 内链 2-3 个其他工具。
 
 ---
 
-## 13. 后续路线图（也是 PR 素材）
+## 六、变现路线
 
-1. PDF 加密/解密（qpdf-wasm / pdfium）
-2. 本地 OCR（tesseract.js）
-3. 电子签名（手写绘制）
-4. Excel/Word → PDF
-5. 更多语言（日/韩/西）
-6. 每个工具的英文独立静态页 `/en/`（彻底解决英文 SEO）
+1. **广告（最快）**：流量起来后申请 [AdSense](https://adsense.google.com)，通过后改 `assets/js/config.js`：
+   ```js
+   adsEnabled: true, adsenseClient: "ca-pub-你的ID",
+   ```
+   全站预留广告位自动生效。参考 RPM：美区 $3-8，中文 ¥3-10。
+2. **统计**：Cloudflare Web Analytics（免费、免 Cookie 弹窗）或 Plausible，填 `analyticsScriptUrl`。所有推广链接加 `?utm_source=渠道`，30 天后砍掉低 ROI 渠道。
+3. **进阶**：批量处理付费解锁（¥29-69 一次性，Stripe/面包多）→ 律所/财务内网部署版（¥2000+/年）→ 成熟后可按月利润 ×30-40 倍出售。
