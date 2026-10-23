@@ -1,0 +1,24 @@
+    <div class="file-list" id="fileList"></div>
+    <div class="options">
+      <div class="opt-group">
+        <label data-i18n="rotate.target">旋转哪些页面</label>
+        <div class="seg" id="targetSeg">
+          <button data-target="all" class="active" data-i18n="rotate.t.all">全部页面</button>
+          <button data-target="odd" data-i18n="rotate.t.odd">奇数页</button>
+          <button data-target="even" data-i18n="rotate.t.even">偶数页</button>
+          <button data-target="range" data-i18n="rotate.t.range">自定义范围</button>
+        </div>
+      </div>
+      <div class="opt-group" style="max-width:260px">
+        <label data-i18n="rotate.angle">旋转角度</label>
+        <div class="seg" id="angleSeg">
+          <button data-angle="90" class="active">+90°</button>
+          <button data-angle="-90">-90°</button>
+          <button data-angle="180">180°</button>
+        </div>
+      </div>
+      <div class="opt-group hidden" id="rangeGroup" style="flex-basis:100%">
+        <label data-i18n="rotate.range">页码范围</label>
+        <input type="text" id="rangeInput" data-i18n-ph="rotate.rangePh" placeholder="例如：2-6">
+      </div>
+    </div>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>压缩PDF - 免费在线压缩PDF体积｜扫描件效果最佳，文件不上传</title>
+<meta name="description" content="免费在线压缩PDF：三档压缩强度，显著减小文件体积，适合邮件附件。本地处理，文件不上传服务器，无大小限制。">
+<meta property="og:title" content="压缩PDF - 免费在线压缩PDF体积">
+<meta property="og:description" content="免费在线压缩PDF：三档压缩强度，显著减小文件体积，适合邮件附件。本地处理，文件不上传服务器，无大小限制。">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"压缩PDF","url":"https://privatepdf.pages.dev/compress/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费在线压缩PDF：三档压缩强度，显著减小文件体积，适合邮件附件。本地处理，文件不上传服务器，无大小限制。"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="brand.name">私密PDF工具箱</span>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav"><a href="../#tools" data-i18n="nav.all">全部工具</a></nav>
+    <button class="icon-btn lang-btn" id="langBtn" data-i18n="lang.switch">English</button>
+    <button class="icon-btn" id="themeBtn" aria-label="theme">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tool-head">
+    <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M8 9.5 12 12l4-2.5"/><path d="M8 14.5 12 17l4-2.5"/></svg></span>
+    <div><h1 data-i18n="compress.h1"></h1><div class="t-sub" data-i18n="compress.sub"></div></div>
+  </div>
+
+  <div class="privacy-strip">
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.local">本地处理，不上传</span></span>
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.free">完全免费，无限制</span></span>
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.noReg">无需注册登录</span></span>
+  </div>
+
+  <div class="card card-pad mt-16">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 -4 4m4-4 4 4"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg></div>
+      <div class="dz-title" data-i18n="drop.title">拖拽文件到这里，或点击选择</div>
+      <div class="dz-hint" data-i18n="compress.desc"></div>
+      <div class="dz-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="drop.privacy">文件不会上传到任何服务器</span></div>
+    </div>
+    <div class="file-list" id="fileList"></div>
+    <div class="options">
+      <div class="opt-group" style="flex-basis:100%">
+        <label data-i18n="compress.level">压缩强度</label>
+        <div class="seg" id="levelSeg">
+          <button data-level="strong" data-i18n="compress.l.strong">强力压缩</button>
+          <button data-level="balanced" class="active" data-i18n="compress.l.balanced">均衡推荐</button>
+          <button data-level="light" data-i18n="compress.l.light">轻微压缩</button>
+        </div>
+        <span class="hint" id="levelHint" data-i18n="compress.l.balanced.d">体积与画质的平衡</span>
+      </div>
+      <div class="opt-group" style="flex-basis:100%"><span class="hint" data-i18n="compress.hint">提示：扫描件、图片型 PDF 压缩效果最好；纯文字 PDF 可能变化不大甚至略微变大，以实际输出大小为准。</span></div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary btn-lg" id="runBtn" data-i18n="btn.run">开始处理</button>
+      
+      <button class="btn btn-ghost hidden" id="clearBtn" data-i18n="btn.clear">清空</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-label"></div>
+    </div>
+    <div class="result-box">
+      <div class="result-inner">
+        <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg></span>
+        <div class="r-text"><b data-i18n="result.ready">处理完成</b><span id="resultMeta"></span></div>
+        <button class="btn btn-primary" id="downloadBtn" data-i18n="btn.download">下载</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot" data-slot="tool-mid"></div>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="how.title">三步搞定</h2>
+    <div class="steps mt-16">
+      <div class="step"><h3 data-i18n="how.s1.t">选择文件</h3><p data-i18n="how.s1.d">把文件拖入页面或点击选择，支持批量。文件只在本机内存中处理。</p></div>
+      <div class="step"><h3 data-i18n="how.s2.t">本地处理</h3><p data-i18n="how.s2.d">所有计算在你的浏览器里完成，全程不联网、不上传。</p></div>
+      <div class="step"><h3 data-i18n="how.s3.t">保存结果</h3><p data-i18n="how.s3.d">处理完成后一键下载到本地，随时可用。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+    <div class="faq-list mt-16">
+      <details class="faq-item"><summary data-i18n="faq.upload.q">我的文件会被上传到服务器吗？</summary><div class="faq-a" data-i18n="faq.upload.a">不会。本站所有工具均基于浏览器本地技术实现，文件只在你自己的设备内存中处理，关闭页面即消失。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.limit.q">有文件大小或次数限制吗？</summary><div class="faq-a" data-i18n="faq.upload.a2">没有人为限制。处理能力取决于你设备的内存。完全免费。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.safety.q">处理敏感文件安全吗？</summary><div class="faq-a" data-i18n="faq.safety.a">安全。文件从不离开你的设备，不存在服务器泄露风险。</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="brand.name">私密PDF工具箱</span></a>
+      <p data-i18n="footer.about">100% 本地处理的免费 PDF 工具。文件不上传服务器，断网也能用。</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4 data-i18n="footer.tools">常用工具</h4><a href="../merge/">合并 PDF</a><a href="../split/">拆分 PDF</a><a href="../compress/">压缩 PDF</a><a href="../images-to-pdf/">图片转 PDF</a><a href="../pdf-to-images/">PDF 转图片</a></div>
+      <div class="footer-col"><h4>&nbsp;</h4><a href="../organize/">整理页面</a><a href="../rotate/">旋转 PDF</a><a href="../watermark/">添加水印</a><a href="../page-numbers/">添加页码</a><a href="../extract-text/">提取文字</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom" data-i18n="footer.rights">© 2026 私密PDF工具箱 · 在浏览器本地处理，全程无需联网</div>
+</footer>
+
+<script>window.ASSET_BASE = "../";</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/vendor/pdf.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const U = PPDF.util;
+  const $ = (s) => document.querySelector(s);
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let file = null, totalPages = 0;
+  const LEVELS = { strong: { dpi: 72, q: 0.45 }, balanced: { dpi: 110, q: 0.62 }, light: { dpi: 144, q: 0.78 } };
+
+  const listEl = $("#fileList");
+  const runBtn = $("#runBtn"), clearBtn = $("#clearBtn");
+
+  U.makeDropzone($("#dropzone"), { accept: "application/pdf,.pdf", multiple: false, onFiles: (fs) => setFile(fs[0]) });
+
+  async function setFile(f) {
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { U.toast(U.t("err.type", { name: f.name }), "err"); return; }
+    try {
+      const doc = await U.loadPdfLib(f);
+      totalPages = doc.getPageCount();
+      file = f;
+      renderFile();
+    } catch (err) { U.toast(U.t("err.corrupt", { name: f.name }), "err"); }
+  }
+
+  function renderFile() {
+    listEl.innerHTML = "";
+    clearBtn.classList.toggle("hidden", !file);
+    if (!file) return;
+    const el = document.createElement("div");
+    el.className = "file-item";
+    el.innerHTML = `<span class="fi-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h9l5 5v13H5z"/><path d="M8.5 12h7M8.5 15.5h7"/></svg></span>
+      <div class="fi-meta"><div class="fi-name">${escapeHtml(file.name)}</div><div class="fi-sub">${U.fmtSize(file.size)} · ${U.t("files.pages", { n: totalPages })}</div></div>
+      <div class="fi-actions"><button class="mini-btn danger">✕</button></div>`;
+    el.querySelector(".mini-btn").onclick = () => { file = null; renderFile(); };
+    listEl.appendChild(el);
+  }
+
+  $("#levelSeg").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-level]"); if (!btn) return;
+    $("#levelSeg").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+    $("#levelHint").textContent = U.t("compress.l." + btn.dataset.level + ".d");
+  });
+
+  clearBtn.addEventListener("click", () => { file = null; renderFile(); });
+
+  runBtn.addEventListener("click", async () => {
+    if (!file) { U.toast(U.t("err.needFiles"), "err"); return; }
+    const p = U.progress();
+    runBtn.disabled = true;
+    try {
+      const doc = await U.loadPdfJsDoc(file);
+      const out = await PDFLib.PDFDocument.create();
+      const { dpi, q } = LEVELS[$("#levelSeg .active").dataset.level];
+      const scale = dpi / 72;
+      for (let i = 1; i <= doc.numPages; i++) {
+        p.show(Math.round((i / doc.numPages) * 100), U.t("compress.progress", { n: i, total: doc.numPages }));
+        const page = await doc.getPage(i);
+        const vp1 = page.getViewport({ scale: 1 });
+        const canvas = await U.renderPageToCanvas(page, scale);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", q));
+        const img = await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+        const np = out.addPage([vp1.width, vp1.height]);
+        np.drawImage(img, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+      }
+      p.show(100, U.t("progress.done"));
+      const bytes = await out.save();
+      const orig = file.size, now = bytes.length;
+      const pct = Math.round((1 - now / orig) * 100);
+      let meta = U.t("result.size", { size: U.fmtSize(now), orig: U.fmtSize(orig) });
+      if (pct > 0) meta += " · -" + pct + "%";
+      $("#resultMeta").textContent = meta;
+      document.querySelector(".result-box").classList.add("show");
+      if (now >= orig) U.toast(U.t("compress.bigger"));
+      $("#downloadBtn").onclick = () => U.download(bytes, U.t("compress.outname"));
+    } catch (err) {
+      console.error(err);
+      U.toast(U.t("err.corrupt", { name: file.name }), "err");
+    } finally {
+      runBtn.disabled = false;
+      setTimeout(() => p.hide(), 800);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

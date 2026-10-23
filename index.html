@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私密PDF工具箱 - 免费在线PDF工具｜合并、拆分、压缩、加水印，文件不上传</title>
+<meta name="description" content="10款免费在线PDF工具：合并PDF、拆分PDF、压缩PDF、图片转PDF、PDF转图片、加水印、加页码等。全部在浏览器本地处理，文件永不上传服务器，无大小限制，无需注册，断网也能用。">
+<meta property="og:title" content="私密PDF工具箱 — 文件永不离开你的设备">
+<meta property="og:description" content="免费、私密、无限制的在线PDF工具。纯本地处理，不上传任何文件。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"私密PDF工具箱","alternateName":"PrivatePDF Tools","url":"https://privatepdf.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费在线PDF工具箱：合并、拆分、压缩、水印、页码、图片与PDF互转。全部本地处理，文件不上传。","featureList":"Merge PDF, Split PDF, Compress PDF, Images to PDF, PDF to images, Watermark, Page numbers, Extract text"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"我的文件会被上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。本站所有工具均基于浏览器本地技术实现，文件只在你自己的设备内存中处理，关闭页面即消失，断网也能使用。"}},
+{"@type":"Question","name":"有文件大小或次数限制吗？","acceptedAnswer":{"@type":"Answer","text":"没有人为限制，处理能力取决于设备内存。完全免费。"}},
+{"@type":"Question","name":"处理敏感文件安全吗？","acceptedAnswer":{"@type":"Answer","text":"安全。文件从不离开你的设备，不存在服务器泄露或留存的风险。"}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="brand.name">私密PDF工具箱</span>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav"><a href="#tools" data-i18n="nav.all">全部工具</a></nav>
+    <button class="icon-btn lang-btn" id="langBtn" data-i18n="lang.switch">English</button>
+    <button class="icon-btn" id="themeBtn" aria-label="theme">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-badges">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="home.badge1">零上传</span></span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="home.badge2">完全免费</span></span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="home.badge3">无大小限制</span></span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="home.badge4">可离线使用</span></span>
+    </div>
+    <h1><span data-i18n="home.h1a">PDF 工具，</span><span class="grad" data-i18n="home.h1b">文件永不离开你的电脑</span></h1>
+    <p class="lead" data-i18n="home.lead">合并、拆分、压缩、加水印……10 款免费 PDF 工具，全部在你的浏览器本地运行。无上传、无注册、无大小限制，断网也能用。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#tools"><span data-i18n="home.cta.main">选择工具开始</span> ↓</a>
+      <a class="btn btn-ghost btn-lg" href="#why" data-i18n="home.cta.how">为什么更安全？</a>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <h2 class="section-title" data-i18n="sec.tools.title">全部工具</h2>
+    <p class="section-sub" data-i18n="sec.tools.sub">点击任意工具开始，全程免费</p>
+    <div class="tools-grid">
+      <a class="tool-card" href="merge/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="10" height="12" rx="2"/><rect x="11" y="9" width="10" height="12" rx="2"/><path d="M6.5 7h3"/></svg></span><h3 data-i18n="merge.name">合并 PDF</h3><p data-i18n="merge.desc">把多个 PDF 按顺序合并成一个文件，支持拖拽排序</p></a>
+      <a class="tool-card" href="split/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18" stroke-dasharray="2.5 2.5"/></svg></span><h3 data-i18n="split.name">拆分 PDF</h3><p data-i18n="split.desc">按页数范围拆分，或提取指定页面</p></a>
+      <a class="tool-card" href="organize/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 11.5v6.5m0 0L15 15.5m2.5 2.5 2.5-2.5"/></svg></span><h3 data-i18n="organize.name">整理页面</h3><p data-i18n="organize.desc">可视化重排、旋转、删除 PDF 页面</p></a>
+      <a class="tool-card" href="rotate/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="8.5" width="11" height="13" rx="2"/><path d="M9 5.5h5a4 4 0 0 1 4 4V16"/><path d="m15.5 4 3 2.5-3 2.5"/></svg></span><h3 data-i18n="rotate.name">旋转 PDF</h3><p data-i18n="rotate.desc">旋转全部或指定页面，纠正扫描件方向</p></a>
+      <a class="tool-card" href="images-to-pdf/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="2"/><circle cx="7" cy="7" r="1.3"/><path d="m3.5 12 3.5-3.5 4 4"/><path d="M18 9h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-1"/></svg></span><h3 data-i18n="i2p.name">图片转 PDF</h3><p data-i18n="i2p.desc">JPG / PNG / WebP / iPhone HEIC 合成为 PDF</p></a>
+      <a class="tool-card" href="pdf-to-images/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><circle cx="13" cy="13" r="1.3"/><path d="m9.5 18 3.5-3.5 4 4"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><h3 data-i18n="p2i.name">PDF 转图片</h3><p data-i18n="p2i.desc">把 PDF 每一页导出为 PNG 或 JPG 图片</p></a>
+      <a class="tool-card" href="compress/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M8 9.5 12 12l4-2.5"/><path d="M8 14.5 12 17l4-2.5"/></svg></span><h3 data-i18n="compress.name">压缩 PDF</h3><p data-i18n="compress.desc">减小 PDF 体积，扫描件与图片型 PDF 效果最佳</p></a>
+      <a class="tool-card" href="watermark/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M12 10.5c1.7 2.1 2.6 3.3 2.6 4.4a2.6 2.6 0 1 1-5.2 0c0-1.1.9-2.3 2.6-4.4z"/></svg></span><h3 data-i18n="wm.name">添加水印</h3><p data-i18n="wm.desc">给 PDF 添加文字水印，支持平铺与角度设置</p></a>
+      <a class="tool-card" href="page-numbers/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M10 10.5 12 9.2V16"/><path d="M9.8 16h4.4"/></svg></span><h3 data-i18n="pn.name">添加页码</h3><p data-i18n="pn.desc">为 PDF 添加页码，自定义位置与格式</p></a>
+      <a class="tool-card" href="extract-text/"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/></svg></span><h3 data-i18n="et.name">提取文字</h3><p data-i18n="et.desc">从 PDF 中提取全部文字，可复制可下载</p></a>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <h2 class="section-title" data-i18n="sec.features.title">为什么选择本地处理？</h2>
+    <p class="section-sub">合同、发票、证件不再需要上传到任何人的服务器</p>
+    <div class="features-grid">
+      <div class="feature-card"><span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>隐私优先</h3><p>基于 WebAssembly 与现代浏览器 API，文件只在本机内存中处理，关闭页面即消失。</p></div>
+      <div class="feature-card"><span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z"/></svg></span><h3>极速体验</h3><p>没有上传和下载排队，处理速度取决于你的电脑而非网速，大文件也是秒级。</p></div>
+      <div class="feature-card"><span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>随开随用</h3><p>无需注册登录，无次数限制。安装为桌面应用后（PWA），断网也能完整使用。</p></div>
+      <div class="feature-card"><span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4.5"/></svg></span><h3>零信任架构</h3><p>你不需要"相信"我们：因为根本没有数据传输发生，代码就在你的浏览器里运行。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="sec.compare.title">和上传式在线工具的对比</h2>
+    <div class="compare-wrap mt-16">
+      <table class="compare-table">
+        <thead><tr><th style="width:40%"></th><th class="col-us" data-i18n="cmp.v.us">本站</th><th data-i18n="cmp.v.them">上传式工具</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="cmp.f1">文件是否上传服务器</td><td class="col-us yes">✓ 零上传</td><td class="no">✗ <span data-i18n="cmp.no">需上传</span></td></tr>
+          <tr><td data-i18n="cmp.f2">文件大小限制</td><td class="col-us yes">✓ <span data-i18n="cmp.none">无限制</span></td><td class="no">△ <span data-i18n="cmp.limited">常有限制</span></td></tr>
+          <tr><td data-i18n="cmp.f3">免费使用次数</td><td class="col-us yes">✓ <span data-i18n="cmp.none">无限制</span></td><td class="no">△ <span data-i18n="cmp.count">常限 2 次/天</span></td></tr>
+          <tr><td data-i18n="cmp.f4">断网可用</td><td class="col-us yes">✓ <span data-i18n="cmp.ok">支持</span></td><td class="no">✗ <span data-i18n="cmp.no2">不支持</span></td></tr>
+          <tr><td data-i18n="cmp.f5">敏感文件（合同/证件）</td><td class="col-us yes">✓ <span data-i18n="cmp.safe">零风险，本机处理</span></td><td class="no">△ <span data-i18n="cmp.risk">存在服务器留存风险</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="how.title">三步搞定</h2>
+    <div class="steps mt-16">
+      <div class="step"><h3 data-i18n="how.s1.t">选择文件</h3><p data-i18n="how.s1.d">把文件拖入页面或点击选择，支持批量。文件只在本机内存中处理。</p></div>
+      <div class="step"><h3 data-i18n="how.s2.t">本地处理</h3><p data-i18n="how.s2.d">所有计算在你的浏览器里完成，全程不联网、不上传。</p></div>
+      <div class="step"><h3 data-i18n="how.s3.t">保存结果</h3><p data-i18n="how.s3.d">处理完成后一键下载到本地，随时可用。</p></div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-slot="home-mid"></div>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+    <p class="section-sub" data-i18n="sec.faq.sub">关于隐私与使用限制</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary data-i18n="faq.upload.q">我的文件会被上传到服务器吗？</summary><div class="faq-a" data-i18n="faq.upload.a">不会。本站所有工具均基于浏览器本地技术（WebAssembly / JavaScript）实现，文件只在你自己的设备内存中处理，关闭页面即消失。你甚至可以在断网状态下打开本页使用。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.limit.q">有文件大小或次数限制吗？</summary><div class="faq-a" data-i18n="faq.upload.a2">没有人为限制。处理能力取决于你设备的内存，一般几百 MB 的文件也没问题。完全免费，无广告弹窗。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.safety.q">处理敏感文件（合同、发票、证件）安全吗？</summary><div class="faq-a" data-i18n="faq.safety.a">安全。因为文件从不离开你的设备，不存在服务器泄露、缓存或被扫描的风险。这正是本站与上传式工具最大的区别。</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="brand.name">私密PDF工具箱</span>
+      </a>
+      <p data-i18n="footer.about">100% 本地处理的免费 PDF 工具。文件不上传服务器，断网也能用，无文件大小与次数限制。</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">常用工具</h4>
+        <a href="merge/">合并 PDF</a><a href="split/">拆分 PDF</a><a href="compress/">压缩 PDF</a><a href="images-to-pdf/">图片转 PDF</a><a href="pdf-to-images/">PDF 转图片</a>
+      </div>
+      <div class="footer-col">
+        <h4>&nbsp;</h4>
+        <a href="organize/">整理页面</a><a href="rotate/">旋转 PDF</a><a href="watermark/">添加水印</a><a href="page-numbers/">添加页码</a><a href="extract-text/">提取文字</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom" data-i18n="footer.rights">© 2026 私密PDF工具箱 · 在浏览器本地处理，全程无需联网</div>
+</footer>
+
+<script>window.ASSET_BASE = "./";</script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+</body>
+</html>

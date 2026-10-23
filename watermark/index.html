@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF加水印 - 免费在线添加文字水印｜支持平铺、角度、透明度，文件不上传</title>
+<meta name="description" content="免费在线给PDF添加文字水印：自定义文字、位置、角度、透明度，支持全页平铺，中文完美支持。本地处理不上传。">
+<meta property="og:title" content="PDF加水印 - 免费在线添加文字水印">
+<meta property="og:description" content="免费在线给PDF添加文字水印：自定义文字、位置、角度、透明度，支持全页平铺，中文完美支持。本地处理不上传。">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF加水印","url":"https://privatepdf.pages.dev/watermark/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费在线给PDF添加文字水印：自定义文字、位置、角度、透明度，支持全页平铺，中文完美支持。本地处理不上传。"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="brand.name">私密PDF工具箱</span>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav"><a href="../#tools" data-i18n="nav.all">全部工具</a></nav>
+    <button class="icon-btn lang-btn" id="langBtn" data-i18n="lang.switch">English</button>
+    <button class="icon-btn" id="themeBtn" aria-label="theme">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tool-head">
+    <span class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">undefined</svg></span>
+    <div><h1 data-i18n="wm.h1"></h1><div class="t-sub" data-i18n="wm.sub"></div></div>
+  </div>
+
+  <div class="privacy-strip">
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.local">本地处理，不上传</span></span>
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.free">完全免费，无限制</span></span>
+    <span class="ps-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="priv.noReg">无需注册登录</span></span>
+  </div>
+
+  <div class="card card-pad mt-16">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 -4 4m4-4 4 4"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg></div>
+      <div class="dz-title" data-i18n="drop.title">拖拽文件到这里，或点击选择</div>
+      <div class="dz-hint" data-i18n="wm.desc"></div>
+      <div class="dz-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg><span data-i18n="drop.privacy">文件不会上传到任何服务器</span></div>
+    </div>
+    <div class="file-list" id="fileList"></div>
+    <div class="options">
+      <div class="opt-group" style="flex-basis:100%">
+        <label data-i18n="wm.text">水印文字</label>
+        <input type="text" id="wmText" data-i18n-ph="wm.textPh" placeholder="例如：内部资料 · 请勿外传">
+      </div>
+      <div class="opt-group">
+        <label data-i18n="wm.layout">布局</label>
+        <div class="seg" id="layoutSeg">
+          <button data-layout="center" class="active" data-i18n="wm.layout.center">单个居中</button>
+          <button data-layout="tile" data-i18n="wm.layout.tile">全页平铺</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <label data-i18n="wm.color">颜色</label>
+        <div class="seg" id="colorSeg">
+          <button data-color="gray" class="active" data-i18n="wm.c.gray">灰色</button>
+          <button data-color="red" data-i18n="wm.c.red">红色</button>
+          <button data-color="blue" data-i18n="wm.c.blue">蓝色</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <label><span data-i18n="wm.size">字号</span> · <span class="range-val" id="sizeVal">64</span></label>
+        <input type="range" id="wmSize" min="24" max="160" value="64">
+      </div>
+      <div class="opt-group">
+        <label><span data-i18n="wm.angle">角度</span> · <span class="range-val" id="angleVal">30</span>°</label>
+        <input type="range" id="wmAngle" min="0" max="90" value="30">
+      </div>
+      <div class="opt-group">
+        <label><span data-i18n="wm.opacity">不透明度</span> · <span class="range-val" id="opacityVal">25</span>%</label>
+        <input type="range" id="wmOpacity" min="5" max="100" value="25">
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary btn-lg" id="runBtn" data-i18n="btn.run">开始处理</button>
+      
+      <button class="btn btn-ghost hidden" id="clearBtn" data-i18n="btn.clear">清空</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-label"></div>
+    </div>
+    <div class="result-box">
+      <div class="result-inner">
+        <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg></span>
+        <div class="r-text"><b data-i18n="result.ready">处理完成</b><span id="resultMeta"></span></div>
+        <button class="btn btn-primary" id="downloadBtn" data-i18n="btn.download">下载</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot" data-slot="tool-mid"></div>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="how.title">三步搞定</h2>
+    <div class="steps mt-16">
+      <div class="step"><h3 data-i18n="how.s1.t">选择文件</h3><p data-i18n="how.s1.d">把文件拖入页面或点击选择，支持批量。文件只在本机内存中处理。</p></div>
+      <div class="step"><h3 data-i18n="how.s2.t">本地处理</h3><p data-i18n="how.s2.d">所有计算在你的浏览器里完成，全程不联网、不上传。</p></div>
+      <div class="step"><h3 data-i18n="how.s3.t">保存结果</h3><p data-i18n="how.s3.d">处理完成后一键下载到本地，随时可用。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+    <div class="faq-list mt-16">
+      <details class="faq-item"><summary data-i18n="faq.upload.q">我的文件会被上传到服务器吗？</summary><div class="faq-a" data-i18n="faq.upload.a">不会。本站所有工具均基于浏览器本地技术实现，文件只在你自己的设备内存中处理，关闭页面即消失。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.limit.q">有文件大小或次数限制吗？</summary><div class="faq-a" data-i18n="faq.upload.a2">没有人为限制。处理能力取决于你设备的内存。完全免费。</div></details>
+      <details class="faq-item"><summary data-i18n="faq.safety.q">处理敏感文件安全吗？</summary><div class="faq-a" data-i18n="faq.safety.a">安全。文件从不离开你的设备，不存在服务器泄露风险。</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7l7 2.5v5.2c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.5L16 7z" fill="#fff" opacity=".95"/><path d="M12.8 15.8l2.3 2.3 4.2-4.6" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="brand.name">私密PDF工具箱</span></a>
+      <p data-i18n="footer.about">100% 本地处理的免费 PDF 工具。文件不上传服务器，断网也能用。</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4 data-i18n="footer.tools">常用工具</h4><a href="../merge/">合并 PDF</a><a href="../split/">拆分 PDF</a><a href="../compress/">压缩 PDF</a><a href="../images-to-pdf/">图片转 PDF</a><a href="../pdf-to-images/">PDF 转图片</a></div>
+      <div class="footer-col"><h4>&nbsp;</h4><a href="../organize/">整理页面</a><a href="../rotate/">旋转 PDF</a><a href="../watermark/">添加水印</a><a href="../page-numbers/">添加页码</a><a href="../extract-text/">提取文字</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom" data-i18n="footer.rights">© 2026 私密PDF工具箱 · 在浏览器本地处理，全程无需联网</div>
+</footer>
+
+<script>window.ASSET_BASE = "../";</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const U = PPDF.util;
+  const $ = (s) => document.querySelector(s);
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let file = null, totalPages = 0;
+  const COLORS = { gray: "#94a3b8", red: "#ef4444", blue: "#3b82f6" };
+
+  const listEl = $("#fileList");
+  const runBtn = $("#runBtn"), clearBtn = $("#clearBtn");
+
+  U.makeDropzone($("#dropzone"), { accept: "application/pdf,.pdf", multiple: false, onFiles: (fs) => setFile(fs[0]) });
+
+  async function setFile(f) {
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { U.toast(U.t("err.type", { name: f.name }), "err"); return; }
+    try {
+      const doc = await U.loadPdfLib(f);
+      totalPages = doc.getPageCount();
+      file = f;
+      renderFile();
+    } catch (err) { U.toast(U.t("err.corrupt", { name: f.name }), "err"); }
+  }
+
+  function renderFile() {
+    listEl.innerHTML = "";
+    clearBtn.classList.toggle("hidden", !file);
+    if (!file) return;
+    const el = document.createElement("div");
+    el.className = "file-item";
+    el.innerHTML = `<span class="fi-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h9l5 5v13H5z"/><path d="M8.5 12h7M8.5 15.5h7"/></svg></span>
+      <div class="fi-meta"><div class="fi-name">${escapeHtml(file.name)}</div><div class="fi-sub">${U.fmtSize(file.size)} · ${U.t("files.pages", { n: totalPages })}</div></div>
+      <div class="fi-actions"><button class="mini-btn danger">✕</button></div>`;
+    el.querySelector(".mini-btn").onclick = () => { file = null; renderFile(); };
+    listEl.appendChild(el);
+  }
+
+  function segInit(id, attr, cb) {
+    $(id).addEventListener("click", (e) => {
+      const btn = e.target.closest("button[" + attr + "]");
+      if (!btn) return;
+      $(id).querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      if (cb) cb(btn);
+    });
+  }
+  segInit("#layoutSeg", "data-layout");
+  segInit("#colorSeg", "data-color");
+  $("#wmSize").addEventListener("input", (e) => { $("#sizeVal").textContent = e.target.value; });
+  $("#wmAngle").addEventListener("input", (e) => { $("#angleVal").textContent = e.target.value; });
+  $("#wmOpacity").addEventListener("input", (e) => { $("#opacityVal").textContent = e.target.value; });
+
+  clearBtn.addEventListener("click", () => { file = null; renderFile(); });
+
+  // Render text to a transparent PNG via canvas (supports CJK + emoji), returns { img, wPt, hPt }
+  async function makeWatermark(doc, text, fs, colorHex) {
+    const S = 4;
+    const canvas = document.createElement("canvas");
+    let ctx = canvas.getContext("2d");
+    const font = `bold ${fs * S}px -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.font = font;
+    const w = Math.ceil(ctx.measureText(text).width + fs * S * 0.25);
+    const h = Math.ceil(fs * S * 1.4);
+    canvas.width = w; canvas.height = h;
+    ctx = canvas.getContext("2d");
+    ctx.font = font;
+    ctx.fillStyle = colorHex;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, w / 2, h / 2);
+    const img = await doc.embedPng(canvas.toDataURL("image/png"));
+    return { img, wPt: w / S, hPt: h / S };
+  }
+
+  // Draw image centered at (cx, cy) rotated by deg (pdf-lib rotates around bottom-left anchor)
+  function drawCentered(page, img, cx, cy, w, h, deg, opacity) {
+    const th = (deg * Math.PI) / 180;
+    const cos = Math.cos(th), sin = Math.sin(th);
+    const ax = cx - (w / 2) * cos + (h / 2) * sin;
+    const ay = cy - (w / 2) * sin - (h / 2) * cos;
+    page.drawImage(img, { x: ax, y: ay, width: w, height: h, rotate: PDFLib.degrees(deg), opacity });
+  }
+
+  runBtn.addEventListener("click", async () => {
+    if (!file) { U.toast(U.t("err.needFiles"), "err"); return; }
+    const text = $("#wmText").value.trim();
+    if (!text) { U.toast(U.t("wm.text"), "err"); $("#wmText").focus(); return; }
+    const p = U.progress();
+    runBtn.disabled = true;
+    try {
+      const src = await U.loadPdfLib(file);
+      const fs = parseInt($("#wmSize").value, 10);
+      const deg = parseInt($("#wmAngle").value, 10);
+      const opacity = parseInt($("#wmOpacity").value, 10) / 100;
+      const color = COLORS[$("#colorSeg .active").dataset.color];
+      const layout = $("#layoutSeg .active").dataset.layout;
+      const wm = await makeWatermark(src, text, fs, color);
+      const pages = src.getPages();
+      for (let i = 0; i < pages.length; i++) {
+        p.show(Math.round((i / pages.length) * 100), U.t("files.pages", { n: i + 1 }));
+        const page = pages[i];
+        const pw = page.getWidth(), ph = page.getHeight();
+        if (layout === "center") {
+          drawCentered(page, wm.img, pw / 2, ph / 2, wm.wPt, wm.hPt, deg, opacity);
+        } else {
+          const stepX = Math.max(wm.wPt * 1.5, 40);
+          const stepY = Math.max(wm.hPt * 2.1, 40);
+          let row = 0;
+          for (let cy = 0; cy <= ph + stepY; cy += stepY, row++) {
+            const off = row % 2 ? stepX / 2 : 0;
+            for (let cx = -stepX + off; cx <= pw + stepX; cx += stepX) {
+              drawCentered(page, wm.img, cx, cy, wm.wPt, wm.hPt, deg, opacity);
+            }
+          }
+        }
+      }
+      p.show(100, U.t("progress.done"));
+      const bytes = await src.save();
+      $("#resultMeta").textContent = U.t("files.pages", { n: pages.length }) + " · " + U.fmtSize(bytes.length);
+      document.querySelector(".result-box").classList.add("show");
+      $("#downloadBtn").onclick = () => U.download(bytes, U.t("wm.outname"));
+    } catch (err) {
+      console.error(err);
+      U.toast(U.t("err.corrupt", { name: file.name }), "err");
+    } finally {
+      runBtn.disabled = false;
+      setTimeout(() => p.hide(), 800);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

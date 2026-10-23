@@ -1,0 +1,19 @@
+    <div class="file-list" id="fileList"></div>
+    <div class="options">
+      <div class="opt-group">
+        <label data-i18n="p2i.format">图片格式</label>
+        <div class="seg" id="fmtSeg">
+          <button data-fmt="png" class="active">PNG</button>
+          <button data-fmt="jpeg">JPG</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <label data-i18n="p2i.dpi">清晰度</label>
+        <div class="seg" id="dpiSeg">
+          <button data-dpi="96" data-i18n="p2i.dpi.96">标准 (96 DPI)</button>
+          <button data-dpi="150" class="active" data-i18n="p2i.dpi.150">高清 (150 DPI)</button>
+          <button data-dpi="300" data-i18n="p2i.dpi.300">超清 (300 DPI)</button>
+        </div>
+      </div>
+      <div class="opt-group" style="flex-basis:100%"><span class="hint" data-i18n="p2i.hintLarge">页数很多时建议使用 150 DPI，导出更快、体积更小。</span></div>
+    </div>

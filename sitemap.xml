@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 上线后把 privatepdf.pages.dev 替换成你的正式域名 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://privatepdf.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://privatepdf.pages.dev/merge/</loc><priority>0.9</priority></url>
+  <url><loc>https://privatepdf.pages.dev/split/</loc><priority>0.9</priority></url>
+  <url><loc>https://privatepdf.pages.dev/compress/</loc><priority>0.9</priority></url>
+  <url><loc>https://privatepdf.pages.dev/images-to-pdf/</loc><priority>0.9</priority></url>
+  <url><loc>https://privatepdf.pages.dev/pdf-to-images/</loc><priority>0.9</priority></url>
+  <url><loc>https://privatepdf.pages.dev/organize/</loc><priority>0.8</priority></url>
+  <url><loc>https://privatepdf.pages.dev/rotate/</loc><priority>0.8</priority></url>
+  <url><loc>https://privatepdf.pages.dev/watermark/</loc><priority>0.8</priority></url>
+  <url><loc>https://privatepdf.pages.dev/page-numbers/</loc><priority>0.8</priority></url>
+  <url><loc>https://privatepdf.pages.dev/extract-text/</loc><priority>0.8</priority></url>
+</urlset>

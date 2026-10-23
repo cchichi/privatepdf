@@ -1,0 +1,26 @@
+    <div class="file-list" id="fileList"></div>
+    <div class="options">
+      <div class="opt-group">
+        <label data-i18n="pn.position">位置</label>
+        <div class="seg" id="posSeg">
+          <button data-pos="bc" class="active" data-i18n="pn.pos.bc">底部居中</button>
+          <button data-pos="br" data-i18n="pn.pos.br">底部右侧</button>
+          <button data-pos="bl" data-i18n="pn.pos.bl">底部左侧</button>
+          <button data-pos="tc" data-i18n="pn.pos.tc">顶部居中</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <label data-i18n="pn.format">格式</label>
+        <div class="seg" id="fmtSeg">
+          <button data-fmt="plain" class="active">1</button>
+          <button data-fmt="dash">- 1 -</button>
+          <button data-fmt="page">第 1 页</button>
+          <button data-fmt="pageOf">第 1 页 / 共 N 页</button>
+          <button data-fmt="pageXofY">Page 1 of N</button>
+        </div>
+      </div>
+      <div class="opt-group" style="max-width:160px">
+        <label data-i18n="pn.start">起始页码</label>
+        <input type="number" id="startNum" value="1" min="0">
+      </div>
+    </div>
