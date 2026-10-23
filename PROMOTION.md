@@ -5,6 +5,22 @@
 
 ---
 
+## 〇、执行进度（自动化的部分已经做完）
+
+| 动作 | 状态 | 链接 / 位置 |
+|---|---|---|
+| 阮一峰科技爱好者周刊投稿 | ✅ 已提交 | [ruanyf/weekly#12719](https://github.com/ruanyf/weekly/issues/12719)（周四前有效，被关闭并收录即成功） |
+| awesome-privacy 收录 PR | ✅ 已提交 | [Lissy93/awesome-privacy#870](https://github.com/lissy93/awesome-privacy/pull/870)（在 Productivity 分类下新增 PDF Tools 小节，等维护者合并） |
+| 掘金长文初稿 | ✅ 已写好 | [promotion/juejin-article.md](promotion/juejin-article.md)（约 4000 字，含 4 个真实踩坑故事+代码，登录掘金后粘贴即发） |
+| awesome-selfhosted 收录 PR | ⏳ 建议手动 | 该仓库 PR 要求附 [screenshot + 演示动图 + 明确的 license 证明](https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/CONTRIBUTING.md)，审核极严，措辞建议：见下文"高杠杆动作"第 1 条 |
+| HelloGitHub 月刊投稿 | ⏳ 需登录 | 站内投稿入口需要 GitHub OAuth 登录（无 API），打开 [hellogithub.com](https://hellogithub.com) 右上角登录后点"提交项目"，粘贴 V2EX 文案的第一段 + 仓库链接即可 |
+| Social Preview 上传 | ⏳ 需网页操作 | GitHub 无此 API：仓库 → Settings → General → Social preview → 上传 `docs/screenshot-home.png` |
+| V2EX / 知乎 / 小红书 / 即刻 / Show HN / Product Hunt 发帖 | ⏳ 需账号 | 文案全部备好在第三节，登录对应平台粘贴即可；发帖时段与注意事项见各节 |
+
+> 自动化能覆盖的（GitHub 生态内的投稿与 PR）已经全部提交；剩下的都需要"你本人的账号登录"，文案已备好，每条平均只需 2-5 分钟粘贴。
+
+---
+
 ## 一、去哪发布？—— 优先级决策表（先看这里）
 
 不同渠道的差异不在"流量大小"，而在**受众和 Star 转化率**。这个项目的天然受众是：在意隐私的打工人（使用者）+ 喜欢纯前端架构的开发者（Star/Fork 的人）。据此排序：
@@ -14,9 +30,9 @@
 | 渠道 | 为什么排第一 | 动作 |
 |---|---|---|
 | **V2EX 分享创造节点** | 中文开发者密度最高；工具类帖平均 50-150 Star，前排帖 300+；你的项目"纯前端+零构建+可自部署"完全对味 | 按第 3 节文案发，发完守评论 2 小时 |
-| **阮一峰科技爱好者周刊** | **单次收益最大的免费渠道**：被收录后稳定带来数百 Star，且持续数月。投稿方式：去 [ruanyf/weekly](https://github.com/ruanyf/weekly/issues) 提一个 issue，一句话介绍 + 链接，每周四前投 | 一分钟的事，D1 就投 |
-| **HelloGitHub 月刊** | 同上，中文开源收录站：[hellogithub.com](https://hellogithub.com) 提交入口，项目上手门槛低（零构建）是加分项 | D1 提交 |
-| **掘金** | 长文能上热榜，"踩坑实录"类技术文最适合这个项目；文章内嵌仓库链接，Star 细水长流 | 按第 3 节大纲写一篇 |
+| **阮一峰科技爱好者周刊** | **单次收益最大的免费渠道**：被收录后稳定带来数百 Star，且持续数月。投稿方式：去 [ruanyf/weekly](https://github.com/ruanyf/weekly/issues) 提一个 issue，一句话介绍 + 链接，每周四前投 | ✅ 已投 [#12719](https://github.com/ruanyf/weekly/issues/12719) |
+| **HelloGitHub 月刊** | 同上，中文开源收录站：[hellogithub.com](https://hellogithub.com) 提交入口（需 GitHub 登录，无 API），项目上手门槛低（零构建）是加分项 | 手动 2 分钟 |
+| **掘金** | 长文能上热榜，"踩坑实录"类技术文最适合这个项目；文章内嵌仓库链接，Star 细水长流 | ✅ 初稿已写好：[promotion/juejin-article.md](promotion/juejin-article.md)，粘贴即发 |
 
 ### 🥈 第二梯队：冲上限（英文盘，天花板最高但方差大）
 
@@ -37,7 +53,7 @@
 
 ### 🎯 别人很少告诉你、但杠杆最高的三个动作
 
-1. **Awesome List PR**：给 [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) 和 [awesome-privacy](https://github.com/Lissy93/awesome-privacy) 提 PR 收录你的项目。被合并后，**每个月都有稳定 Star 进账**，这是开源项目长尾 Star 的第一来源。PR 文案很短（一行名称+链接+描述），照着列表格式写即可。
+1. **Awesome List PR**：给 [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) 和 [awesome-privacy](https://github.com/Lissy93/awesome-privacy) 提 PR 收录你的项目。被合并后，**每个月都有稳定 Star 进账**，这是开源项目长尾 Star 的第一来源。PR 文案很短（一行名称+链接+描述），照着列表格式写即可。✅ awesome-privacy 已提交 [#870](https://github.com/lissy93/awesome-privacy/pull/870)；awesome-selfhosted 审核要求严格（需演示动图与 license 证明），建议手动提交。
 2. **AlternativeTo 收录**：去 [alternativeto.net](https://alternativeto.net) 把项目登记为 **Smallpdf / iLovePDF 的替代品**。那里的人就是搜"XX 工具要收费/要上传，有没有替代"来的，意图极准。
 3. **GitHub Trending**：不是渠道，是结果——它只认"短期 Star 增速"。所以正确打法是：**把第一梯队的动作压缩在同 2-3 天内打完**（V2EX + 周刊投稿 + 掘金同期），冲一波增速，有机会上 Trending（Trending 会再带来一波）。分散发布 = 永远达不到临界速度。
 
