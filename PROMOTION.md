@@ -1,7 +1,7 @@
 # 🚀 推广手册 · Promotion Playbook
 
 > 私密PDF工具箱的开源推广全流程。目标：用最小成本把第一个 1000 个真实用户引进来，并建立长期流量渠道。
-> **发布前先把本文里的 `https://YOUR_GITHUB_PAGES_URL` 全部替换成你的真实上线地址**（全局替换即可）。
+> **发布前先把本文里的 `https://cchichi.github.io/privatepdf` 全部替换成你的真实上线地址**（全局替换即可）。
 
 ---
 
@@ -59,8 +59,8 @@ while processing.
 - Bilingual UI (English / 简体中文)
 - No build step: plain HTML/CSS/JS, libraries vendored, MIT licensed
 
-Demo: https://YOUR_GITHUB_PAGES_URL
-Code: https://github.com/YOUR_USERNAME/privatepdf
+Demo: https://cchichi.github.io/privatepdf
+Code: https://github.com/cchichi/privatepdf
 
 Roadmap ideas: client-side encryption (qpdf-wasm), OCR (tesseract.js),
 e-signatures. Happy to hear what tools you'd want next!
@@ -103,8 +103,8 @@ Three things I'm proud of:
 What I'd love feedback on: which tools are missing for your workflow? Encryption
 and local OCR are next on my list.
 
-Demo: https://YOUR_GITHUB_PAGES_URL
-GitHub: https://github.com/YOUR_USERNAME/privatepdf
+Demo: https://cchichi.github.io/privatepdf
+GitHub: https://github.com/cchichi/privatepdf
 ```
 
 **素材**：Galaxy/Shot 截图 1 张 + GIF 1 张（整理页面拖拽最出效果）。
@@ -134,8 +134,8 @@ merge, split, organize (visual page editor), rotate, compress, watermark
 - Works offline once loaded (PWA, MIT licensed)
 - You can verify the no-upload claim in DevTools
 
-Live: https://YOUR_GITHUB_PAGES_URL
-Source: https://github.com/YOUR_USERNAME/privatepdf
+Live: https://cchichi.github.io/privatepdf
+Source: https://github.com/cchichi/privatepdf
 
 Would love honest feedback — especially on what's missing vs. the tools you
 currently pay for.
@@ -175,8 +175,8 @@ currently pay for.
 2. PWA，安装后断网也能用
 3. 中英双语，MIT 协议，欢迎 Fork 自部署（内网部署也行）
 
-在线体验：https://YOUR_GITHUB_PAGES_URL
-GitHub：https://github.com/YOUR_USERNAME/privatepdf
+在线体验：https://cchichi.github.io/privatepdf
+GitHub：https://github.com/cchichi/privatepdf
 
 后续路线：本地加密/解密（qpdf-wasm）、OCR（tesseract.js）、电子签名。
 求反馈，尤其是：你还会为哪些 PDF 功能付费？
@@ -250,7 +250,7 @@ iLovePDF、Smallpdf 这类工具的工作方式是【把你的文件上传到他
 - 可以安装成桌面应用（PWA），断网也能用
 - 开源 MIT 协议，公司可以合法地内网部署
 
-地址：https://YOUR_GITHUB_PAGES_URL （GitHub 搜 privatepdf 可以看源码）
+地址：https://cchichi.github.io/privatepdf （GitHub 搜 privatepdf 可以看源码）
 
 唯一的"缺点"：纯浏览器实现，超大的文件（几百MB）处理速度取决于
 你的电脑配置，不过一般文件都是秒级。
@@ -269,7 +269,7 @@ iLovePDF、Smallpdf 这类工具的工作方式是【把你的文件上传到他
 起因是每次把合同传给在线工具时都不太踏实——
 现在可以 F12 亲自验证：处理时网络请求数为 0。
 
-GitHub 搜「privatepdf」｜在线用：https://YOUR_GITHUB_PAGES_URL
+GitHub 搜「privatepdf」｜在线用：https://cchichi.github.io/privatepdf
 求个 Star ⭐ 也欢迎提需求
 ```
 
@@ -284,7 +284,7 @@ So I built PrivatePDF: 10 PDF tools that run 100% in your browser.
 
 Files never leave your device. Open source, MIT. 🧵↓
 
-https://YOUR_GITHUB_PAGES_URL
+https://cchichi.github.io/privatepdf
 
 2/ The trick: there IS no server. pdf-lib + PDF.js do everything locally.
 
@@ -307,7 +307,7 @@ No accounts. No limits. Bilingual (EN/中文).
 5/ Everything is MIT-licensed on GitHub — fork it, self-host it for your team,
 or audit it line by line.
 
-Repo: https://github.com/YOUR_USERNAME/privatepdf
+Repo: https://github.com/cchichi/privatepdf
 
 Feedback welcome — encryption & local OCR are next!
 ```

@@ -56,7 +56,7 @@ function page(t) {
 <link rel="manifest" href="../manifest.json">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"${t.title.split(" - ")[0]}","url":"https://privatepdf.pages.dev/${t.slug}/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"${t.desc}"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"${t.title.split(" - ")[0]}","url":"https://cchichi.github.io/privatepdf/${t.slug}/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"${t.desc}"}
 </script>
 </head>
 <body>

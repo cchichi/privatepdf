@@ -6,7 +6,7 @@
 
 **文件永不上传服务器的免费 PDF 工具箱：合并、拆分、压缩、水印、页码、图片互转、提取文字……全部在你的浏览器本地完成。**
 
-🌐 **Live demo / 在线使用**: https://YOUR_GITHUB_PAGES_URL （部署后自动生成）
+🌐 **Live demo / 在线使用**: https://cchichi.github.io/privatepdf （部署后自动生成）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)]()
@@ -56,7 +56,7 @@ Every popular online PDF tool uploads your file to their server first. For contr
 ### Quick start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/privatepdf.git
+git clone https://github.com/cchichi/privatepdf.git
 cd privatepdf
 python -m http.server 8080
 # open http://localhost:8080
@@ -100,7 +100,7 @@ Issues and PRs are welcome! Good first issues: new tools (encrypt/decrypt with W
 ### 快速开始
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/privatepdf.git
+git clone https://github.com/cchichi/privatepdf.git
 cd privatepdf
 python -m http.server 8080
 # 打开 http://localhost:8080
