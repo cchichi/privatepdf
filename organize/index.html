@@ -151,35 +151,74 @@
       const page = await pdfDoc.getPage(i);
       const canvas = await U.renderPageToCanvas(page, scale);
       pages.push({ src: i, rot: 0, dataUrl: canvas.toDataURL("image/jpeg", 0.7) });
-      renderGrid();
+      renderGrid(true);
     }
     clearBtn.classList.remove("hidden");
     p.hide();
   }
 
-  function renderGrid() {
-    gridEl.innerHTML = "";
+  const actionNames = {
+    rot: "organize.rotatePage", del: "organize.deletePage",
+    earlier: "organize.moveEarlier", later: "organize.moveLater",
+  };
+
+  function nameActions(card, idx) {
+    card.querySelectorAll("[data-act]").forEach((button) => {
+      const key = actionNames[button.dataset.act];
+      button.title = U.t(key, { n: idx + 1 });
+      button.setAttribute("aria-label", button.title);
+    });
+  }
+
+  document.addEventListener("ppdf:langchange", () => Array.from(gridEl.children).forEach(nameActions));
+
+  function movePage(from, to) {
+    if (!Number.isInteger(from) || from < 0 || from >= pages.length ||
+        to < 0 || to >= pages.length || from === to) return false;
+    const [page] = pages.splice(from, 1);
+    pages.splice(to, 0, page);
+    renderGrid();
+    return true;
+  }
+
+  function focusAction(idx, act) {
+    const fallback = $("#reverseBtn");
+    const card = gridEl.children[idx];
+    const button = card?.querySelector('[data-act="' + act + '"]:not(:disabled)');
+    (button || card?.querySelector('[data-act="rot"]') || fallback).focus();
+  }
+
+  function renderGrid(appendOnly = false) {
+    // Keep focused controls in place while the remaining previews load.
+    if (!appendOnly) gridEl.innerHTML = "";
+    const rendered = gridEl.childElementCount;
+    if (rendered && rendered < pages.length) {
+      gridEl.children[rendered - 1].querySelector('[data-act="later"]').disabled = false;
+    }
     pages.forEach((pg, idx) => {
+      if (idx < rendered) return;
       const card = document.createElement("div");
       card.className = "page-card"; card.draggable = true;
       card.innerHTML = `
         <div class="pg-tools">
-          <button data-act="rot" title="rotate 90°">⟳</button>
-          <button data-act="del" title="delete">✕</button>
+          <button type="button" data-act="rot">⟳</button>
+          <button type="button" data-act="del">✕</button>
         </div>
         ${pg.rot ? `<span class="pg-rot-badge">${pg.rot}°</span>` : ""}
         <div class="pg-thumb"><img class="${pg.rot ? "rot" + pg.rot : ""}" src="${pg.dataUrl}" alt=""></div>
-        <div class="pg-num">${idx + 1}</div>`;
+        <div class="pg-num">${idx + 1}</div>
+        <div class="pg-order">
+          <button type="button" data-act="earlier"${idx === 0 ? " disabled" : ""}>↑</button>
+          <button type="button" data-act="later"${idx === pages.length - 1 ? " disabled" : ""}>↓</button>
+        </div>`;
+      nameActions(card, idx);
       card.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", idx); card.classList.add("dragging"); });
       card.addEventListener("dragend", () => card.classList.remove("dragging"));
       card.addEventListener("dragover", (e) => e.preventDefault());
       card.addEventListener("drop", (e) => {
         e.preventDefault();
         const from = parseInt(e.dataTransfer.getData("text/plain"), 10);
-        if (isNaN(from) || from === idx) return;
-        const [m] = pages.splice(from, 1);
-        pages.splice(idx, 0, m);
-        renderGrid();
+        movePage(from, idx);
       });
       gridEl.appendChild(card);
     });
@@ -191,12 +230,23 @@
     const card = e.target.closest(".page-card");
     const idx = Array.prototype.indexOf.call(gridEl.children, card);
     if (idx < 0) return;
-    if (btn.dataset.act === "rot") { pages[idx].rot = (pages[idx].rot + 90) % 360; renderGrid(); }
-    else {
+    const restoreFocus = document.activeElement === btn;
+    const act = btn.dataset.act;
+    if (act === "earlier" || act === "later") {
+      const to = idx + (act === "earlier" ? -1 : 1);
+      if (movePage(idx, to) && restoreFocus) {
+        focusAction(to, to === 0 ? "later" : to === pages.length - 1 ? "earlier" : act);
+      }
+      return;
+    }
+    if (act === "rot") { pages[idx].rot = (pages[idx].rot + 90) % 360; renderGrid(); }
+    if (act === "del") {
       pages.splice(idx, 1);
       renderGrid();
       if (!pages.length) clearBtn.classList.add("hidden");
     }
+    // Do not leave Delete armed on a different page after removing one.
+    if (restoreFocus) focusAction(Math.min(idx, pages.length - 1), "rot");
   });
 
   $("#rotateAllBtn").addEventListener("click", () => { pages.forEach((p) => { p.rot = (p.rot + 90) % 360; }); renderGrid(); });

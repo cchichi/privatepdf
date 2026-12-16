@@ -196,12 +196,16 @@
       const page = await pdfDoc.getPage(i);
       const canvas = await U.renderPageToCanvas(page, scale);
       const num = i;
-      const card = document.createElement("div");
+      const card = document.createElement("button");
+      card.type = "button";
+      card.setAttribute("aria-label", U.t("split.page", { n: num }));
+      card.setAttribute("aria-pressed", String(selected.has(num)));
       card.className = "page-card" + (selected.has(num) ? " selected" : "");
-      card.innerHTML = `<div class="pg-thumb"><img src="${canvas.toDataURL("image/jpeg", 0.7)}" alt=""></div><div class="pg-num">${num}</div>`;
+      card.innerHTML = `<span class="pg-thumb"><img src="${canvas.toDataURL("image/jpeg", 0.7)}" alt=""></span><span class="pg-num">${num}</span>`;
       card.onclick = () => {
         if (selected.has(num)) selected.delete(num); else selected.add(num);
-        card.classList.toggle("selected");
+        card.classList.toggle("selected", selected.has(num));
+        card.setAttribute("aria-pressed", String(selected.has(num)));
         updateSelCount();
       };
       gridEl.appendChild(card);
@@ -210,6 +214,11 @@
     thumbsDone = true;
     updateSelCount();
   }
+
+  document.addEventListener("ppdf:langchange", () => {
+    Array.from(gridEl.children).forEach((card, i) => card.setAttribute("aria-label", U.t("split.page", { n: i + 1 })));
+    updateSelCount();
+  });
 
   function updateSelCount() {
     const el = $("#selectCount");
